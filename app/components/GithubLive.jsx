@@ -1,55 +1,54 @@
 "use client";
 import { useEffect, useState } from "react";
-import Reveal from "./Reveal";
-import SectionTitle from "./SectionTitle";
-import { profile } from "../data/portfolio";
+import { useLanguage } from "../i18n/LanguageProvider";
+import Section from "./Section";
 
 const COLORS = {
-  TypeScript: "#3178c6",
-  JavaScript: "#f7df1e",
-  Python: "#3776ab",
-  PHP: "#777bb4",
-  HTML: "#e34c26",
-  CSS: "#a855f7",
-  Java: "#f89820",
-  "C#": "#68217a",
+  TypeScript: "#1d4e89",
+  JavaScript: "#f2b632",
+  Python: "#1b6a50",
+  HTML: "#d9432f",
+  PHP: "#7a5c99",
+  CSS: "#2c8ea8",
+  Java: "#c46f1e",
 };
+const colorOf = (name) => COLORS[name] ?? "#7b8f98";
 
-function ago(iso) {
+// "hoy", "hace 3 días" / "today", "3 days ago"
+function ago(iso, lang) {
+  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
   const days = Math.floor((Date.now() - new Date(iso)) / 86400000);
-  if (days < 1) return "hoy";
-  if (days === 1) return "ayer";
-  if (days < 30) return `hace ${days} días`;
-  const m = Math.floor(days / 30);
-  return m < 12 ? `hace ${m} ${m === 1 ? "mes" : "meses"}` : `hace ${Math.floor(m / 12)} año(s)`;
+  if (days < 30) return rtf.format(-days, "day");
+  if (days < 365) return rtf.format(-Math.floor(days / 30), "month");
+  return rtf.format(-Math.floor(days / 365), "year");
 }
 
-// Datos reales y actualizados desde la API pública de GitHub
+// Datos reales desde la API pública de GitHub
 export default function GithubLive() {
+  const { lang, t } = useLanguage();
+  const text = t.ui.github;
   const [data, setData] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const [u, r] = await Promise.all([
-          fetch("https://api.github.com/users/Roy-x24").then((x) => x.json()),
-          fetch("https://api.github.com/users/Roy-x24/repos?per_page=100&sort=pushed").then((x) => x.json()),
-        ]);
-        if (cancelled || !Array.isArray(r) || !u.public_repos) return;
-        const own = r.filter((x) => !x.fork);
+        const res = await fetch("https://api.github.com/users/Roy-x24/repos?per_page=100&sort=pushed");
+        const repos = await res.json();
+        if (cancelled || !Array.isArray(repos)) return;
+        const own = repos.filter((x) => !x.fork);
+        if (!own.length) return;
         const langs = {};
         own.forEach((x) => x.language && (langs[x.language] = (langs[x.language] || 0) + 1));
         const total = Object.values(langs).reduce((a, b) => a + b, 0);
         setData({
-          last: own[0]?.pushed_at,
           langs: Object.entries(langs)
             .sort((a, b) => b[1] - a[1])
             .map(([name, n]) => ({ name, pct: (n / total) * 100 })),
           recent: own.slice(0, 5),
         });
       } catch {
-        /* sin conexión o límite de la API: la sección simplemente no se muestra */
+        /* sin conexión o límite de la API: la sección no se muestra */
       }
     })();
     return () => {
@@ -60,90 +59,42 @@ export default function GithubLive() {
   if (!data) return null;
 
   return (
-    <section id="github" className="relative py-20 md:py-28 px-5 sm:px-6 bg-[#0b0a14]">
-      <div className="max-w-5xl mx-auto">
-        <SectionTitle
-          eyebrow="github en vivo"
-          title="Actividad real, ahora mismo"
-          subtitle="Estos datos se leen en directo de la API pública de GitHub cada vez que entras."
-        />
-
-        <div className="grid md:grid-cols-5 gap-6">
-          <Reveal className="md:col-span-2">
-            <div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-7">
-              <div className="grid grid-cols-2 gap-4 text-center">
-                <div>
-                  <div className="text-4xl font-extrabold text-gradient">{data.langs.length}</div>
-                  <p className="text-sm text-gray-400">lenguajes</p>
-                </div>
-                <div>
-                  <div className="text-2xl pt-2 font-extrabold text-gradient">{data.last ? ago(data.last) : "—"}</div>
-                  <p className="text-sm text-gray-400">último commit</p>
-                </div>
-              </div>
-
-              <h3 className="mt-8 mb-3 font-mono text-xs uppercase tracking-widest text-gray-400">
-                Lenguajes que uso
-              </h3>
-              <div className="flex h-3 overflow-hidden rounded-full bg-white/10">
-                {data.langs.map((l) => (
-                  <div
-                    key={l.name}
-                    title={`${l.name} ${l.pct.toFixed(0)}%`}
-                    style={{ width: `${l.pct}%`, background: COLORS[l.name] || "#64748b" }}
-                  />
-                ))}
-              </div>
-              <ul className="mt-4 grid grid-cols-2 gap-y-1 text-sm text-gray-300">
-                {data.langs.slice(0, 6).map((l) => (
-                  <li key={l.name} className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: COLORS[l.name] || "#64748b" }} />
-                    {l.name} <span className="text-gray-500">{l.pct.toFixed(0)}%</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal className="md:col-span-3" delay={120}>
-            <div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-7">
-              <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-gray-400">
-                Último código subido
-              </h3>
-              <ul className="divide-y divide-white/10">
-                {data.recent.map((r) => (
-                  <li key={r.id}>
-                    <a
-                      href={r.html_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center justify-between gap-4 py-3 transition hover:text-purple-300"
-                    >
-                      <span className="font-semibold">{r.name}</span>
-                      <span className="flex items-center gap-3 text-sm text-gray-400">
-                        {r.language && (
-                          <span className="hidden sm:inline rounded-md border border-white/10 px-2 py-0.5 font-mono text-xs">
-                            {r.language}
-                          </span>
-                        )}
-                        {ago(r.pushed_at)}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4 inline-block text-sm font-semibold text-purple-300 hover:text-white transition"
-              >
-                Ver perfil completo →
-              </a>
-            </div>
-          </Reveal>
+    <Section id="github" title={text.title} subtitle={text.subtitle}>
+      <div className="grid gap-12 md:grid-cols-[1fr_1.6fr]">
+        <div>
+          <h3 className="font-bold">{text.used}</h3>
+          <div className="mt-4 flex h-8 gap-0.5" aria-hidden="true">
+            {data.langs.map((l) => (
+              <div key={l.name} style={{ width: `${l.pct}%`, background: colorOf(l.name) }} />
+            ))}
+          </div>
+          <ul className="mt-4 space-y-1">
+            {data.langs.slice(0, 6).map((l) => (
+              <li key={l.name} className="flex items-center gap-3">
+                <span className="h-3 w-3" style={{ background: colorOf(l.name) }} />
+                {l.name}
+                <span className="text-muted">{l.pct.toFixed(0)}%</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="font-bold">{text.recent}</h3>
+          <ul className="mt-3 divide-y divide-line border-y border-line">
+            {data.recent.map((r) => (
+              <li key={r.id}>
+                <a href={r.html_url} target="_blank" rel="noreferrer" className="flex items-baseline justify-between gap-4 py-3 hover:text-accent">
+                  <span className="min-w-0 font-semibold break-words">{r.name}</span>
+                  <span className="shrink-0 text-muted">{ago(r.pushed_at, lang)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5">
+            <a href={t.profile.github} target="_blank" rel="noreferrer" className="link">{text.profile}</a>
+          </p>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

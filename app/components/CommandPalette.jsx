@@ -1,22 +1,25 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { profile } from "../data/portfolio";
+import { track } from "@vercel/analytics";
+import { useLanguage } from "../i18n/LanguageProvider";
+import { cvPaths, projectPaths } from "../data/routes";
+import { toggleTheme } from "../lib/theme";
 
-const items = [
-  { label: "Ir a Inicio", hint: "sección", href: "#inicio" },
-  { label: "Ir a Sobre mí", hint: "sección", href: "#sobre-mi" },
-  { label: "Ir a Habilidades", hint: "sección", href: "#habilidades" },
-  { label: "Ir a Proyectos", hint: "sección", href: "#proyectos" },
-  { label: "Ir a Arquitectura", hint: "sección", href: "#arquitectura" },
-  { label: "Ir a Experiencia", hint: "sección", href: "#experiencia" },
-  { label: "Ir a GitHub en vivo", hint: "sección", href: "#github" },
-  { label: "Abrir la terminal", hint: "sección", href: "#terminal" },
-  { label: "Ir a Contacto", hint: "sección", href: "#contacto" },
-  { label: "Descargar CV", hint: "acción", href: "/Curriculum.pdf", download: true },
-  { label: "Abrir GitHub", hint: "externo", href: profile.github, external: true },
-  { label: "Abrir LinkedIn", hint: "externo", href: profile.linkedin, external: true },
-  { label: "Enviar email", hint: "acción", href: `mailto:${profile.email}` },
-];
+function buildItems({ profile, projects, ui }, { lang, setLang, section }) {
+  const text = ui.palette;
+  const sections = [...ui.nav.items, { id: "github", name: text.github }, { id: "terminal", name: "Terminal" }];
+  return [
+    ...sections.map((s) => ({ label: `${text.goTo} ${s.name}`, hint: text.section, href: section(s.id) })),
+    ...projects.map((p) => ({ label: p.title, hint: ui.projects.title, href: projectPaths(p.slug)[lang] })),
+    { label: text.switchLang, hint: text.action, run: () => setLang(lang === "es" ? "en" : "es") },
+    { label: text.theme, hint: text.action, run: toggleTheme },
+    { label: ui.nav.cv, hint: text.action, href: profile.cv, download: true },
+    { label: text.viewCv, hint: text.action, href: cvPaths[lang], external: true },
+    { label: `${text.open} GitHub`, hint: text.external, href: profile.github, external: true },
+    { label: `${text.open} LinkedIn`, hint: text.external, href: profile.linkedin, external: true },
+    { label: text.email, hint: text.action, href: `mailto:${profile.email}` },
+  ];
+}
 
 // Paleta de comandos estilo VS Code: Ctrl/Cmd + K
 export default function CommandPalette() {
@@ -43,13 +46,18 @@ export default function CommandPalette() {
 }
 
 function Palette({ close }) {
+  const { lang, t, setLang, section } = useLanguage();
+  const text = t.ui.palette;
   const [query, setQuery] = useState("");
   const [sel, setSel] = useState(0);
   const inputRef = useRef(null);
 
   const results = useMemo(
-    () => items.filter((i) => i.label.toLowerCase().includes(query.toLowerCase())),
-    [query]
+    () =>
+      buildItems(t, { lang, setLang, section }).filter((i) =>
+        i.label.toLowerCase().includes(query.toLowerCase())
+      ),
+    [query, t, lang, setLang, section]
   );
 
   useEffect(() => {
@@ -58,14 +66,16 @@ function Palette({ close }) {
 
   const go = (item) => {
     close();
-    if (item.external) window.open(item.href, "_blank", "noopener");
-    else if (item.download || item.href.startsWith("mailto")) {
+    if (item.run) item.run();
+    else if (item.external) window.open(item.href, "_blank", "noopener");
+    else {
       const a = document.createElement("a");
       a.href = item.href;
-      if (item.download) a.download = "";
+      if (item.download) {
+        a.download = "";
+        track("cv_download", { lang });
+      }
       a.click();
-    } else {
-      document.querySelector(item.href)?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -81,14 +91,14 @@ function Palette({ close }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-black/60 backdrop-blur-sm px-4 pt-[15vh]"
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-black/60 px-4 pt-[15vh]"
       onClick={close}
       role="dialog"
       aria-modal="true"
-      aria-label="Paleta de comandos"
+      aria-label={text.name}
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/15 bg-[#0d0b18] shadow-2xl shadow-purple-900/40"
+        className="w-full max-w-lg overflow-hidden rounded border border-line bg-surface shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <input
@@ -99,24 +109,25 @@ function Palette({ close }) {
             setSel(0);
           }}
           onKeyDown={onKeyDown}
-          placeholder="Escribe para buscar... (Esc para cerrar)"
-          className="w-full border-b border-white/10 bg-transparent px-5 py-4 text-white outline-none placeholder:text-gray-500"
+          aria-label={text.name}
+          placeholder={text.placeholder}
+          className="w-full border-b border-line bg-transparent px-5 py-4 outline-none placeholder:text-muted"
         />
         <ul className="max-h-80 overflow-y-auto p-2">
           {results.length === 0 && (
-            <li className="px-4 py-6 text-center text-sm text-gray-500">Sin resultados</li>
+            <li className="px-4 py-6 text-center text-sm text-muted">{text.empty}</li>
           )}
           {results.map((r, i) => (
             <li key={r.label}>
               <button
                 onMouseEnter={() => setSel(i)}
                 onClick={() => go(r)}
-                className={`flex w-full items-center justify-between rounded-lg px-4 py-2.5 text-left text-sm transition ${
-                  i === sel ? "bg-purple-600/30 text-white" : "text-gray-300"
+                className={`flex w-full items-center justify-between gap-4 rounded px-4 py-2.5 text-left ${
+                  i === sel ? "bg-ink text-bg" : ""
                 }`}
               >
                 {r.label}
-                <span className="font-mono text-xs text-gray-500">{r.hint}</span>
+                <span className="shrink-0 text-xs opacity-75">{r.hint}</span>
               </button>
             </li>
           ))}

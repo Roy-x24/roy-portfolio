@@ -1,56 +1,32 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
-import Reveal from "./Reveal";
-import SectionTitle from "./SectionTitle";
-import {
-  profile,
-  skillGroups,
-  projects,
-  experience,
-  education,
-} from "../data/portfolio";
+import Section from "./Section";
+import { useLanguage } from "../i18n/LanguageProvider";
+import { getContent } from "../data/portfolio";
 
-const commands = {
-  help: () => [
-    "Comandos disponibles:",
-    "  whoami       quién soy",
-    "  skills       mi stack técnico",
-    "  projects     proyectos destacados",
-    "  experience   dónde he trabajado",
-    "  education    formación y certificaciones",
-    "  contact      cómo contactarme",
-    "  sudo hire roy",
-    "  clear        limpiar la terminal",
-  ],
-  whoami: () => [
-    `${profile.name} — desarrollador de software en ${profile.location}.`,
-    "Full Stack · Backend · Cybersecurity (aprendiendo).",
-    "Me gusta el código limpio, la seguridad desde el diseño y entregar rápido.",
-  ],
-  skills: () =>
-    skillGroups.map((g) => `${g.title.padEnd(16)} ${g.items.join(", ")}`),
-  projects: () =>
-    projects.map((p) => `▸ ${p.title} — ${p.tagline}\n    ${p.repo}`),
-  experience: () =>
-    experience.map((e) => `▸ ${e.org}\n    ${e.role}`),
-  education: () =>
-    education.map((e) => `▸ ${e.title} (${e.org}) [${e.status}]`),
-  contact: () => [
-    `email     ${profile.email}`,
-    `linkedin  ${profile.linkedin}`,
-    `github    ${profile.github}`,
-  ],
-  "sudo hire roy": () => [
-    "[sudo] verificando credenciales... OK",
-    "✔ Permiso concedido. Excelente decisión.",
-    `→ Escríbeme a ${profile.email}`,
-  ],
-};
+function buildCommands({ profile, skillGroups, projects, experience, education, ui }) {
+  const text = ui.terminal;
+  return {
+    help: text.help,
+    whoami: text.whoami,
+    skills: skillGroups.map((g) => `${g.title.padEnd(20)} ${g.items.join(", ")}`),
+    projects: projects.map((p) => `▸ ${p.title} — ${p.tagline}${p.repo ? `\n    ${p.repo}` : ""}`),
+    experience: experience.map((e) => `▸ ${e.org}\n    ${e.role}`),
+    education: education.map((e) => `▸ ${e.title} (${e.org}) [${e.status}]`),
+    contact: [
+      `email     ${profile.email}`,
+      `linkedin  ${profile.linkedin}`,
+      `github    ${profile.github}`,
+    ],
+    "sudo hire roy": text.hire,
+  };
+}
 
 export default function Terminal() {
-  const [lines, setLines] = useState([
-    { type: "out", text: 'Bienvenido. Escribe "help" para ver los comandos.' },
-  ]);
+  const { t, setLang } = useLanguage();
+  const text = t.ui.terminal;
+  const commands = buildCommands(t);
+  const [lines, setLines] = useState([{ type: "welcome" }]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState([]);
   const [hIndex, setHIndex] = useState(-1);
@@ -70,10 +46,13 @@ export default function Terminal() {
       setLines([]);
       return;
     }
-    const fn = commands[cmd];
-    const out = fn
-      ? fn()
-      : [`comando no encontrado: ${cmd}. Prueba con "help".`];
+    const newLang = cmd.match(/^lang (es|en)$/)?.[1];
+    let out;
+    if (newLang) {
+      setLang(newLang);
+      out = [getContent(newLang).ui.terminal.langSet];
+    } else if (Object.hasOwn(commands, cmd)) out = commands[cmd];
+    else out = [text.notFound.replace("{cmd}", () => cmd)];
     setLines((l) => [
       ...l,
       { type: "in", text: raw },
@@ -103,76 +82,47 @@ export default function Terminal() {
   };
 
   return (
-    <section id="terminal" className="relative py-20 md:py-28 px-5 sm:px-6">
-      <div className="max-w-4xl mx-auto">
-        <SectionTitle
-          eyebrow="terminal"
-          title="Pregúntame desde la consola"
-          subtitle='Es una terminal de verdad (más o menos). Prueba con "help", "projects" o "sudo hire roy".'
-        />
-
-        <Reveal>
-          <div
-            className="rounded-2xl border border-white/10 bg-black/80 shadow-2xl shadow-cyan-900/20 overflow-hidden cursor-text"
-            onClick={() => inputRef.current?.focus({ preventScroll: true })}
-          >
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/5">
-              <span className="h-3 w-3 rounded-full bg-red-500/80" />
-              <span className="h-3 w-3 rounded-full bg-yellow-500/80" />
-              <span className="h-3 w-3 rounded-full bg-green-500/80" />
-              <span className="ml-3 font-mono text-xs text-gray-400">
-                roy@panama: ~
-              </span>
-            </div>
-
-            <div
-              ref={bodyRef}
-              className="h-72 sm:h-80 overflow-y-auto p-4 sm:p-5 font-mono text-[13px] sm:text-sm leading-6"
-            >
-              {lines.map((l, i) =>
-                l.type === "in" ? (
-                  <div key={i}>
-                    <span className="text-emerald-400">roy@panama</span>
-                    <span className="text-gray-500">:~$ </span>
-                    <span className="text-white">{l.text}</span>
-                  </div>
-                ) : (
-                  <div key={i} className="whitespace-pre-wrap break-words text-gray-300">
-                    {l.text}
-                  </div>
-                )
-              )}
-              <div className="flex">
-                <span className="text-emerald-400">roy@panama</span>
-                <span className="text-gray-500">:~$&nbsp;</span>
-                <input
-                  ref={inputRef}
-                  value={value}
-                  onChange={(e) => setValue(e.target.value)}
-                  onKeyDown={onKeyDown}
-                  aria-label="Comando de terminal"
-                  autoCapitalize="off"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  className="flex-1 bg-transparent text-white outline-none caret-cyan-400"
-                />
+    <Section id="terminal" title={text.title} subtitle={text.subtitle}>
+      <div
+        className="cursor-text overflow-hidden rounded bg-[#10242e] text-[#dbe6ea]"
+        onClick={() => inputRef.current?.focus({ preventScroll: true })}
+      >
+        <div ref={bodyRef} tabIndex={0} role="log" aria-label={text.title} className="h-80 overflow-y-auto p-4 font-mono text-[13px] leading-6 sm:p-6 sm:text-sm">
+          {lines.map((l, i) =>
+            l.type === "in" ? (
+              <div key={i}>
+                <span className="text-[#f2b632]">roy@panama:~$ </span>
+                {l.text}
               </div>
-            </div>
+            ) : (
+              <div key={i} className="whitespace-pre-wrap break-words">
+                {l.type === "welcome" ? text.welcome : l.text}
+              </div>
+            )
+          )}
+          <div className="flex">
+            <span className="text-[#f2b632]">roy@panama:~$&nbsp;</span>
+            <input
+              ref={inputRef}
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              onKeyDown={onKeyDown}
+              aria-label={text.input}
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
+              className="min-w-0 flex-1 bg-transparent outline-none"
+            />
           </div>
-
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {["help", "whoami", "projects", "skills", "sudo hire roy"].map((c) => (
-              <button
-                key={c}
-                onClick={() => run(c)}
-                className="rounded-full border border-white/10 px-4 py-1.5 font-mono text-xs text-gray-400 hover:border-cyan-400/60 hover:text-cyan-300 transition"
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        </Reveal>
+        </div>
       </div>
-    </section>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {["help", "whoami", "projects", "skills", "sudo hire roy"].map((c) => (
+          <button key={c} onClick={() => run(c)} className="min-h-9 rounded border border-muted px-3 font-mono text-sm text-muted hover:text-ink">
+            {c}
+          </button>
+        ))}
+      </div>
+    </Section>
   );
 }
