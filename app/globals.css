@@ -1,199 +1,140 @@
 @import "tailwindcss";
 
+/* Colores: mar y acero de fondo, pintura de contenedor como acento */
 :root {
-  --background: #07060d;
-  --foreground: #ededf3;
-  --accent: #a855f7;
-  --accent-2: #22d3ee;
+  --bg: #edf2f3;
+  --surface: #ffffff;
+  --ink: #10242e;
+  --muted: #49616c;
+  --line: #c5d2d7;
+  --accent: #1d4e89;
+  --on-accent: #ffffff;
+  --sea: #2c6e8f;
+  --hull: #10242e;
+  --keel: #b5392a;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0e1a20;
+  --surface: #16262e;
+  --ink: #e8eff1;
+  --muted: #9db0b8;
+  --line: #2c414b;
+  --accent: #8abdf0;
+  --on-accent: #0e1a20;
+  --sea: #174559;
+  --hull: #263b46;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-archivo);
   --font-mono: var(--font-geist-mono);
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
-  overflow-x: clip;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-archivo), Arial, sans-serif;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, select { cursor: pointer; }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  ::selection { background: #f2b632; color: #10242e; }
 }
 
-/* Las secciones fuera de pantalla no se pintan hasta que se acercan */
-main > section:not(#inicio) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
+/* Letra condensada, como la rotulada en un contenedor */
+.stencil {
+  font-stretch: 68%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  overflow-x: clip;
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    border: 2px solid var(--ink);
+    font-weight: 650;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn-solid { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn-solid:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .link:hover { text-decoration-thickness: 3px; }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  /* Chapa corrugada */
+  .box {
+    color: #fff;
+    background-color: var(--paint);
+    background-image: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.16) 0 2px, transparent 2px 7px, rgb(255 255 255 / 0.09) 7px 9px, transparent 9px 14px);
+    box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.22);
+  }
+  .paint-blue { --paint: #1d4e89; }
+  .paint-red { --paint: #b5392a; }
+  .paint-green { --paint: #1b6a50; }
+  .paint-yellow { --paint: #f2b632; color: #10242e; }
 }
 
-::selection {
-  background: rgba(168, 85, 247, 0.4);
+/* El barco de la portada */
+.hull {
+  background: linear-gradient(var(--hull) 62%, var(--keel) 62%);
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 3% 100%);
 }
+.sea { background: var(--sea); }
 
-/* Texto con degradado */
-.text-gradient {
-  background: linear-gradient(110deg, #c084fc 0%, #22d3ee 55%, #c084fc 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-@media (min-width: 768px) {
-  .text-gradient { animation: shine 6s linear infinite; }
-}
-
-@keyframes shine {
-  to {
-    background-position: 200% center;
+@media (prefers-reduced-motion: no-preference) {
+  .load { animation: load 0.5s cubic-bezier(0.3, 0.9, 0.4, 1) backwards; }
+  @keyframes load {
+    from { transform: translateY(-3rem); opacity: 0; }
+  }
+  .flow { animation: flow 1.2s linear infinite; }
+  @keyframes flow {
+    to { stroke-dashoffset: -12; }
   }
 }
-
-/* Aurora de fondo (degradados radiales: mucho más baratos que filter: blur) */
-.aurora {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.aurora span {
-  position: absolute;
-  border-radius: 9999px;
-  opacity: 0.5;
-  will-change: transform;
-}
-.aurora span:nth-child(1) {
-  width: 560px; height: 560px; left: -10%; top: 5%;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.75), transparent 68%);
-}
-.aurora span:nth-child(2) {
-  width: 480px; height: 480px; right: -10%; top: 30%;
-  background: radial-gradient(circle, rgba(8, 145, 178, 0.7), transparent 68%);
-}
-.aurora span:nth-child(3) {
-  width: 420px; height: 420px; left: 30%; bottom: -10%;
-  background: radial-gradient(circle, rgba(219, 39, 119, 0.5), transparent 68%);
-}
-@media (min-width: 768px) {
-  .aurora span { animation: drift 18s ease-in-out infinite alternate; }
-  .aurora span:nth-child(2) { animation-delay: -6s; }
-  .aurora span:nth-child(3) { animation-delay: -12s; }
-}
-
-@keyframes drift {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(60px, -40px, 0) scale(1.15); }
-}
-
-/* Cuadrícula sutil */
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-}
-
-/* Aparición al hacer scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--delay, 0ms);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Cursor parpadeante */
-.caret {
-  display: inline-block;
-  width: 3px;
-  height: 1em;
-  margin-left: 4px;
-  vertical-align: -0.12em;
-  background: var(--accent-2);
-  animation: blink 1s steps(1) infinite;
-}
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-/* Tarjeta con foco que sigue al mouse */
-.spotlight {
-  position: relative;
-  overflow: hidden;
-}
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    360px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(168, 85, 247, 0.18),
-    transparent 60%
-  );
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-.spotlight:hover::before {
-  opacity: 1;
-}
-
-/* Marquee infinito */
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-.marquee:hover {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
-@keyframes float {
-  50% { transform: translateY(-10px); }
-}
-.float {
-  animation: float 5s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .aurora span, .text-gradient, .marquee, .float, .caret { animation: none !important; }
 }
+.flow { stroke-dasharray: 6 6; }
 
-/* Flujo animado en el diagrama de arquitectura */
-.flow {
-  stroke-dasharray: 6 6;
-  animation: flow 1.2s linear infinite;
+/* Hoja del CV al imprimir */
+@page {
+  size: A4;
+  margin: 11mm 14mm;
 }
-@keyframes flow {
-  to { stroke-dashoffset: -12; }
-}
-
-/* Barras de "aprendiendo" */
-.loading-bar {
-  width: 40%;
-  animation: loading 3.2s ease-in-out infinite alternate;
-}
-@keyframes loading {
-  from { width: 25%; }
-  to { width: 72%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flow, .loading-bar { animation: none; }
+@media print {
+  html, body { background: #fff; }
 }
