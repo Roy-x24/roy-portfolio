@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Portafolio de Roy Barrera
 
-## Getting Started
+Portafolio personal bilingüe (español e inglés) hecho con Next.js 16 y Tailwind CSS 4.
+En vivo: https://roy-portfolio-peach.vercel.app
 
-First, run the development server:
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Rutas
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Ruta | Contenido |
+|---|---|
+| `/` y `/en` | Portafolio en español e inglés |
+| `/proyectos/[slug]` y `/en/projects/[slug]` | Ficha de cada proyecto |
+| `/blog/[slug]` y `/en/blog/[slug]` | Artículos |
+| `/cv` y `/en/cv` | CV imprimible en cada idioma |
+| `/api/chat` | Chat con IA (opcional) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editar el contenido
 
-## Learn More
+- `app/data/portfolio.js`: perfil, proyectos, experiencia y textos de la interfaz
+- `app/data/cases.js`: problema, decisiones y resultado de cada proyecto
+- `app/data/posts.js`: artículos del blog
 
-To learn more about Next.js, take a look at the following resources:
+Los textos traducibles se escriben así:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```js
+title: { es: "Proyectos", en: "Projects" }
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Un proyecto sin `repo` se muestra como código privado, con un botón para pedir una demo.
 
-## Deploy on Vercel
+## Funciones que se activan en Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Estadísticas:** pulsa Enable en la pestaña Analytics del proyecto y vuelve a desplegar.
+  El evento `cv_download` solo se ve en los planes Pro y Enterprise.
+- **Chat con IA:** añade la variable `ANTHROPIC_API_KEY` y vuelve a desplegar. Sin ella, el botón
+  no aparece. Cada pregunta tiene un costo: fija un límite de gasto en la consola de Anthropic.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Demo de damas
+
+`app/lib/checkersEngine.js` es el motor de Damas AI compilado para el navegador. No se edita a mano.
+
+## Actualizar los PDF del CV
+
+Tras cambiar el contenido, abre `/cv` y `/en/cv`, imprime como PDF (A4, sin encabezados)
+y reemplaza `public/CV-Roy-Barrera-ES.pdf` y `public/CV-Roy-Barrera-EN.pdf`.
