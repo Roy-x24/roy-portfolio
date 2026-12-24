@@ -1,124 +1,100 @@
 "use client";
-import { useState } from "react";
-import Reveal from "./Reveal";
-import SectionTitle from "./SectionTitle";
-import { projects, profile } from "../data/portfolio";
+import Image from "next/image";
+import { useLanguage } from "../i18n/LanguageProvider";
+import { projectPaths } from "../data/routes";
+import Section from "./Section";
 
-const filters = ["Todos", "Full Stack", "Backend", "Frontend"];
-
-// Actualiza las variables CSS que usa el efecto "spotlight"
-function trackMouse(e) {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-}
-
-function ProjectCard({ project }) {
-  const featured = project.featured;
+function ProjectCard({ project, wide }) {
+  const { lang, t } = useLanguage();
+  const text = t.ui.projects;
+  const href = projectPaths(project.slug)[lang];
   return (
-    <article
-      onMouseMove={trackMouse}
-      className={`spotlight group h-full rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition hover:border-purple-500/60 hover:-translate-y-1 ${
-        featured ? "md:col-span-2" : ""
-      }`}
-    >
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          {featured && (
-            <span className="mb-3 inline-block rounded-full bg-purple-500/15 px-3 py-1 text-xs font-mono text-purple-300">
-              ★ Destacado
-            </span>
+    <article className={`flex flex-col bg-surface ${wide ? "md:col-span-2 md:grid md:grid-cols-2" : ""}`}>
+      <a href={href} tabIndex={-1} aria-hidden="true" className={`box paint-${project.color} flex min-h-52 flex-col overflow-hidden p-5 sm:p-6 ${project.image ? "pb-0 sm:pb-0" : "flex-1 justify-end"}`}>
+        <span className="stencil text-4xl sm:text-5xl">{project.title}</span>
+        {project.image && (
+          <Image
+            src={project.image}
+            alt=""
+            width={1200}
+            height={750}
+            sizes="(min-width: 768px) 560px, 100vw"
+            className="mt-5 aspect-[16/9] w-full object-cover object-top"
+          />
+        )}
+      </a>
+      <div className={`flex flex-col p-5 sm:p-6 ${project.image ? "flex-1" : ""}`}>
+        <h3 className="text-xl font-bold leading-snug">
+          <a href={href} className="hover:underline">
+            <span className="sr-only">{project.title}: </span>
+            {project.tagline}
+          </a>
+        </h3>
+        <p className="mt-3 text-muted">{project.description}</p>
+        <p className="mt-4 text-sm font-semibold">{project.stack.join(", ")}</p>
+        <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-5">
+          <a href={href} className="link">
+            {project.demo ? text.play : text.details}
+            <span className="sr-only">: {project.title}</span>
+          </a>
+          {project.repo && (
+            <a href={project.repo} target="_blank" rel="noreferrer" className="link">
+              {text.code}
+              <span className="sr-only">: {project.title}</span>
+            </a>
           )}
-          <h3 className="text-2xl font-bold">{project.title}</h3>
-          <p className="mt-1 text-sm text-cyan-300">{project.tagline}</p>
-        </div>
-        <span className="shrink-0 rounded-full border border-white/10 px-3 py-1 text-xs text-gray-400">
-          {project.category}
-        </span>
-      </div>
-
-      <p className="mt-4 text-gray-400 leading-relaxed">{project.description}</p>
-
-      <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm text-gray-300">
-        {project.highlights.map((h) => (
-          <li key={h} className="flex items-center gap-2">
-            <span className="text-emerald-400">✓</span>
-            {h}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap gap-2">
-          {project.stack.map((s) => (
-            <span
-              key={s}
-              className="rounded-md bg-black/50 border border-white/10 px-2.5 py-1 font-mono text-xs text-gray-300"
-            >
-              {s}
-            </span>
-          ))}
-        </div>
-        <a
-          href={project.repo}
-          target="_blank"
-          rel="noreferrer"
-          className="text-sm font-semibold text-purple-300 hover:text-white transition"
-        >
-          Ver código <span className="inline-block transition group-hover:translate-x-1">→</span>
-        </a>
+        </p>
       </div>
     </article>
   );
 }
 
-export default function Projects() {
-  const [filter, setFilter] = useState("Todos");
-  const visible = projects.filter((p) => filter === "Todos" || p.category === filter);
+// `filter` es { category } o { tech }; lo comparte con el barco de la portada
+export default function Projects({ filter, setFilter }) {
+  const { projects, profile, ui } = useLanguage().t;
+  const text = ui.projects;
+  const visible = projects.filter((p) =>
+    filter.tech ? p.stack.includes(filter.tech) : filter.category === "all" || p.category === filter.category
+  );
 
   return (
-    <section id="proyectos" className="relative py-20 md:py-28 px-5 sm:px-6 bg-[#0b0a14]">
-      <div className="max-w-6xl mx-auto">
-        <SectionTitle
-          eyebrow="proyectos"
-          title="Cosas que he construido"
-          subtitle="Una selección de mi trabajo: sistemas de microservicios, plataformas de cumplimiento, juegos con IA y aplicaciones en tiempo casi real."
-        />
-
-        <Reveal className="mb-10 flex flex-wrap justify-center gap-2">
-          {filters.map((f) => (
+    <Section id="proyectos" title={text.title} subtitle={text.subtitle}>
+      <div className="mb-8 flex flex-wrap gap-2">
+        {text.filters.map(({ id, name }) => {
+          const on = !filter.tech && filter.category === id;
+          return (
             <button
-              key={f}
-              onClick={() => setFilter(f)}
-              aria-pressed={filter === f}
-              className={`rounded-full px-5 py-2 text-sm font-medium transition border ${
-                filter === f
-                  ? "bg-purple-600 border-purple-500 text-white"
-                  : "border-white/10 text-gray-400 hover:text-white hover:border-white/30"
-              }`}
+              key={id}
+              onClick={() => setFilter({ category: id })}
+              aria-pressed={on}
+              className={`h-11 rounded border-2 px-4 font-semibold ${on ? "border-ink bg-ink text-bg" : "border-line text-muted hover:border-ink hover:text-ink"}`}
             >
-              {f}
+              {name}
             </button>
-          ))}
-        </Reveal>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {visible.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
-          ))}
-        </div>
-
-        <Reveal className="mt-12 text-center">
-          <a
-            href={`${profile.github}?tab=repositories`}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-block rounded-xl border border-white/15 bg-white/5 px-8 py-3 font-semibold hover:bg-white/10 transition"
+          );
+        })}
+        {filter.tech && (
+          <button
+            onClick={() => setFilter({ category: "all" })}
+            aria-label={`${text.clear}: ${filter.tech}`}
+            className="h-11 rounded border-2 border-ink bg-ink px-4 font-semibold text-bg"
           >
-            Ver más proyectos en GitHub →
-          </a>
-        </Reveal>
+            {filter.tech} ✕
+          </button>
+        )}
       </div>
-    </section>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        {visible.map((p, i) => (
+          <ProjectCard key={p.slug} project={p} wide={visible.length % 2 === 1 && i === 0} />
+        ))}
+      </div>
+
+      <p className="mt-10">
+        <a href={`${profile.github}?tab=repositories`} target="_blank" rel="noreferrer" className="btn">
+          {text.more}
+        </a>
+      </p>
+    </Section>
   );
 }

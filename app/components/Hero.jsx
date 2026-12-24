@@ -1,99 +1,85 @@
-import Image from "next/image";
-import Typewriter from "./Typewriter";
-import ParticleField from "./ParticleField";
-import { profile } from "../data/portfolio";
+"use client";
+import { useLanguage } from "../i18n/LanguageProvider";
+import CvLink from "./CvLink";
 
-export default function Hero() {
+// Cada columna es una pila de contenedores, de arriba hacia abajo.
+// Los nombres coinciden con el `stack` de los proyectos para poder filtrarlos.
+const cargo = [
+  [["Stripe", "yellow"], ["RabbitMQ", "red"]],
+  [["MCP", "blue"], ["FastAPI", "green"], ["Python", "yellow"]],
+  [["Bun", "red"], ["TypeScript", "blue"], ["React", "green"]],
+  [["n8n", "green"], ["MongoDB", "yellow"], ["PostgreSQL", "blue"]],
+  [["Hono", "blue"], ["Docker", "red"]],
+];
+
+function Ship({ onPick, text }) {
   return (
-    <section
-      id="inicio"
-      className="relative min-h-[100svh] flex flex-col items-center justify-center text-center px-6 pt-20 overflow-hidden"
-    >
-      <div className="aurora">
-        <span />
-        <span />
-        <span />
+    <div className="relative">
+      <div className="mx-auto w-full max-w-6xl px-3 sm:px-8 xl:px-0">
+        <div className="flex items-end gap-1 pl-[3%] pr-[5%] sm:gap-1.5 sm:pl-[5%] sm:pr-[8%]">
+          {/* Puente de mando */}
+          <div aria-hidden="true" className="flex w-[9%] sm:mr-1 sm:w-[11%] flex-col items-center self-stretch justify-end">
+            <div className="h-5 w-1 bg-ink sm:h-8" />
+            <div className="w-full rounded-t-sm border-2 border-b-0 border-ink bg-surface p-1 sm:p-2">
+              <div className="h-3 bg-ink sm:h-5" />
+              <div className="mt-6 h-1 bg-line sm:mt-10" />
+              <div className="mt-3 h-1 bg-line sm:mt-5" />
+              <div className="mt-3 h-1 bg-line sm:mt-5" />
+            </div>
+          </div>
+          {cargo.map((stack, c) => (
+            <ul key={c} className="flex flex-auto flex-col gap-0.5 sm:min-w-0 sm:flex-1">
+              {stack.map(([name, color], r) => (
+                <li key={name} className="load" style={{ animationDelay: `${(c * 3 + (stack.length - r)) * 70}ms` }}>
+                  <button
+                    onClick={() => onPick(name)}
+                    aria-label={`${text.filterBy} ${name}`}
+                    className={`box paint-${color} stencil h-10 w-full whitespace-nowrap px-1 text-[clamp(0.7rem,3.3vw,0.85rem)] sm:text-[clamp(1rem,2.3vw,1.6rem)] transition-transform hover:-translate-y-1 sm:h-14 lg:h-16`}
+                  >
+                    {name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+        <div aria-hidden="true" className="hull h-14 sm:h-20" />
       </div>
-      <div className="grid-bg absolute inset-0 pointer-events-none" />
-      <ParticleField />
+      <div className="sea relative -mt-4 px-5 py-4 text-center text-sm font-medium text-white sm:text-base">
+        {text.ship}
+      </div>
+    </div>
+  );
+}
 
-      <div className="relative z-10 flex flex-col items-center">
-        <div className="float relative">
-          <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-purple-500 via-cyan-400 to-pink-500 blur-md opacity-80" />
-          <Image
-            src="/Roy.jpg"
-            alt="Foto de Roy Barrera"
-            width={160}
-            height={160}
-            priority
-            className="relative w-40 h-40 rounded-full object-cover border-4 border-black"
-          />
+export default function Hero({ onPick }) {
+  const { profile, ui } = useLanguage().t;
+  const text = ui.hero;
+  return (
+    <section id="inicio" className="flex flex-col justify-between overflow-x-clip lg:min-h-[calc(100svh-4rem)]">
+      <div className="mx-auto grid w-full max-w-6xl items-end gap-x-12 gap-y-6 px-5 pb-10 pt-10 sm:px-8 lg:grid-cols-[1.5fr_1fr] xl:px-0">
+        <div>
+          <h1 className="stencil text-[clamp(4.5rem,21vw,11rem)] lg:text-[clamp(8rem,14vw,11.5rem)]" style={{ lineHeight: 0.82 }}>
+            {profile.name.split(" ").map((w) => (
+              <span key={w} className="block">{w}</span>
+            ))}
+          </h1>
         </div>
-
-        <span className="mt-8 inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs sm:text-sm text-emerald-300">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-          </span>
-          Disponible para nuevas oportunidades
-        </span>
-
-        <h1 className="mt-6 text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight">
-          Hola, soy <span className="text-gradient">{profile.name}</span>
-        </h1>
-
-        <p className="mt-5 min-h-[2.5rem] font-mono text-base sm:text-xl md:text-2xl text-gray-300">
-          <span className="text-purple-400">&gt; </span>
-          <Typewriter words={profile.roles} />
-        </p>
-
-        <p className="mt-4 max-w-2xl text-gray-400 leading-relaxed">
-          Desarrollador de software en {profile.location}. Construyo sistemas
-          web de punta a punta: APIs, microservicios, bases de datos e
-          interfaces modernas que resuelven problemas reales.
-        </p>
-
-        <div className="mt-10 flex flex-col sm:flex-row gap-4">
-          <a
-            href="#proyectos"
-            className="group px-8 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 transition font-semibold shadow-lg shadow-purple-600/30"
-          >
-            Ver mis proyectos{" "}
-            <span className="inline-block transition group-hover:translate-x-1">
-              →
-            </span>
-          </a>
-          <a
-            href="/Curriculum.pdf"
-            download
-            className="px-8 py-3 rounded-xl bg-white/5 hover:bg-white/10 transition font-semibold border border-white/15"
-          >
-            Descargar CV
-          </a>
-        </div>
-
-        <div className="mt-8 flex gap-5 text-sm text-gray-400">
-          <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-white transition">
-            GitHub
-          </a>
-          <span aria-hidden="true">·</span>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-white transition">
-            LinkedIn
-          </a>
-          <span aria-hidden="true">·</span>
-          <a href={`mailto:${profile.email}`} className="hover:text-white transition">
-            Email
-          </a>
+        <div>
+          <p className="stencil text-3xl">{profile.title}</p>
+          <p className="mt-3 text-lg text-muted">{text.intro}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#proyectos" className="btn btn-solid">{text.projects}</a>
+            <CvLink className="btn" />
+          </div>
+          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1">
+            <a className="link" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a className="link" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a className="link" href={`mailto:${profile.email}`}>Email</a>
+          </p>
         </div>
       </div>
-
-      <a
-        href="#sobre-mi"
-        aria-label="Bajar a Sobre mí"
-        className="absolute bottom-8 z-10 hidden md:flex h-10 w-6 justify-center rounded-full border-2 border-white/30 pt-2"
-      >
-        <span className="h-2 w-1 animate-bounce rounded-full bg-white/70" />
-      </a>
+      <Ship onPick={onPick} text={text} />
     </section>
   );
 }
