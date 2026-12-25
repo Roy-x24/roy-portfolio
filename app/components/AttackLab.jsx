@@ -17,7 +17,7 @@ function attack(message, fooled, text) {
   return steps;
 }
 
-const paint = { blocked: "box paint-red", pass: "box paint-green", skipped: "rounded-[18px] border-2 border-dashed border-muted text-muted" };
+const paint = { blocked: "box paint-red", pass: "box paint-green", skipped: "rounded-xl border border-dashed border-muted text-muted" };
 
 export default function AttackLab() {
   const { lang } = useLanguage();
@@ -34,7 +34,7 @@ export default function AttackLab() {
 
   return (
     <section id="demo" className="mt-16">
-      <h2 className="sign text-4xl md:text-5xl">{text.title}</h2>
+      <h2 className="title text-4xl md:text-5xl">{text.title}</h2>
       <p className="mt-4 max-w-3xl text-lg text-muted">{text.intro}</p>
 
       <form
@@ -52,7 +52,7 @@ export default function AttackLab() {
       </form>
       <div className="mt-3 flex flex-wrap gap-2">
         {text.examples.map((m) => (
-          <button key={m} onClick={() => send(m)} className="min-h-9 rounded-xl border-2 border-muted px-3 py-1 text-left text-sm text-muted hover:text-ink">
+          <button key={m} onClick={() => send(m)} className="chip text-left">
             {m}
           </button>
         ))}
@@ -69,16 +69,16 @@ export default function AttackLab() {
         <div aria-live="polite" className="mt-8">
           <ol className="grid gap-3 md:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={text.layers[i]} className="flex flex-col rounded-[18px] bg-surface">
+              <li key={text.layers[i]} className="flex flex-col rounded-xl bg-surface">
                 <div className={`${paint[s.state]} px-5 py-4`}>
-                  <span className="sign block text-2xl">{text.layers[i]}</span>
+                  <span className="title block text-2xl">{text.layers[i]}</span>
                   <span className="font-semibold">{text.states[s.state]}</span>
                 </div>
                 {s.note && <p className="break-words p-4">{s.note}</p>}
               </li>
             ))}
           </ol>
-          <p className="sign mt-6 text-3xl">
+          <p className="title mt-6 text-3xl">
             {steps.some((s) => s.state === "blocked") ? text.verdict.blocked : text.verdict.ok}
           </p>
         </div>

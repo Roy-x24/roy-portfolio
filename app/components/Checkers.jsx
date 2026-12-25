@@ -71,7 +71,7 @@ export default function Checkers() {
   return (
     <section id="demo" className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
       <div>
-        <h2 className="sign text-4xl md:text-5xl">{text.title}</h2>
+        <h2 className="title text-4xl md:text-5xl">{text.title}</h2>
         <p className="mt-4 text-lg text-muted">{text.intro}</p>
         <label className="mt-6 block max-w-xs font-semibold">
           {text.level}
@@ -86,11 +86,11 @@ export default function Checkers() {
             {Object.entries(text.levels).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
           </select>
         </label>
-        <p aria-live="polite" className="sign mt-6 text-3xl">{status}</p>
+        <p aria-live="polite" className="title mt-6 text-3xl">{status}</p>
         <button onClick={restart} className="btn mt-5">{text.restart}</button>
       </div>
 
-      <div role="group" aria-label={text.board} className="grid aspect-square w-full max-w-[600px] grid-cols-8 grid-rows-8 overflow-hidden rounded-2xl border-8 border-[#1a1420]">
+      <div role="group" aria-label={text.board} className="grid aspect-square w-full max-w-[600px] grid-cols-8 grid-rows-8 overflow-hidden rounded-2xl border-4 border-[#15181c]">
         {game.board.map((line, r) =>
           line.map((cell, c) => {
             if ((r + c) % 2 === 0) return <div key={`${r}-${c}`} className="bg-[#d9f1ee]" />;
@@ -110,13 +110,13 @@ export default function Checkers() {
                 {cell !== " " && (
                   <span
                     className={`grid h-full w-full place-items-center rounded-full border-[3px] text-[clamp(0.8rem,3vw,1.5rem)]/none ${
-                      mine ? "border-[#8f0a16] bg-[#e8232c] text-white" : "border-[#aebdc3] bg-white text-[#1a1420]"
-                    } ${same(from, r, c) ? "ring-4 ring-[#ffc81e]" : movable ? "ring-2 ring-[#ffc81e]" : ""}`}
+                      mine ? "border-[#8f0a16] bg-[#c9202a] text-white" : "border-[#aebdc3] bg-white text-[#15181c]"
+                    } ${same(from, r, c) ? "ring-4 ring-[#efc040]" : movable ? "ring-2 ring-[#efc040]" : ""}`}
                   >
                     {cell === cell.toUpperCase() ? "♛" : ""}
                   </span>
                 )}
-                {target && <span className="h-1/2 w-1/2 rounded-full bg-[#ffc81e]" />}
+                {target && <span className="h-1/2 w-1/2 rounded-full bg-[#efc040]" />}
               </button>
             );
           })

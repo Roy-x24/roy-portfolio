@@ -6,7 +6,7 @@ const BOX = 34;
 const DECK = 400;
 const START_WIDTH = 150;
 const PERFECT = 5;
-const PAINT = ["#1546b8", "#cf1420", "#ffc81e", "#0b7a44"];
+const PAINT = ["#1c4587", "#b8141f", "#efc040", "#17603f"];
 
 export function startCrane(canvas, { names, onScore, onOver }) {
   const ctx = canvas.getContext("2d");
@@ -47,7 +47,7 @@ export function startCrane(canvas, { names, onScore, onOver }) {
     const label = names[b.n % names.length];
     ctx.font = `800 17px ${family}`;
     if (ctx.measureText(label).width < b.w - 8) {
-      ctx.fillStyle = b.n % 4 === 2 ? "#1a1420" : "#fff";
+      ctx.fillStyle = b.n % 4 === 2 ? "#15181c" : "#fff";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(label, b.x + b.w / 2, y + BOX / 2);
