@@ -23,7 +23,7 @@ export default function BookingLab() {
 
   return (
     <section id="demo" className="mt-16">
-      <h2 className="sign text-4xl md:text-5xl">{text.title}</h2>
+      <h2 className="title text-4xl md:text-5xl">{text.title}</h2>
       <p className="mt-4 max-w-3xl text-lg text-muted">{text.intro}</p>
       <div className="mt-6 flex flex-wrap gap-3">
         <button className="btn btn-solid" onClick={() => act("buy")}>{text.buy}</button>
@@ -37,13 +37,13 @@ export default function BookingLab() {
       <div className="mt-8 grid gap-3 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <div className={`box ${s.broker ? "paint-green" : "paint-red"} px-6 py-5`}>
-            <span className="sign text-3xl">RabbitMQ {s.broker ? "ON" : "OFF"}</span>
+            <span className="title text-3xl">RabbitMQ {s.broker ? "ON" : "OFF"}</span>
           </div>
           <dl className="mt-3 grid grid-cols-2 gap-3">
             {stats.map(([label, value]) => (
               <div key={label} className="flex flex-col-reverse justify-end rounded-2xl bg-surface p-4">
                 <dt className="text-muted">{label}</dt>
-                <dd className="sign text-4xl">{value}</dd>
+                <dd className="title text-4xl">{value}</dd>
               </div>
             ))}
           </dl>

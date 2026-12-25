@@ -11,16 +11,16 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="band-sky sticky top-0 z-50 border-b-2 border-[var(--line)] print:hidden">
+    <header className="sticky top-0 z-50 border-b border-line bg-bg print:hidden">
       <nav className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-2 px-5 sm:gap-4 sm:px-8">
-        <a href={section("inicio")} className="sign whitespace-nowrap text-base min-[390px]:text-xl sm:text-2xl">
+        <a href={section("inicio")} className="script whitespace-nowrap text-lg text-[var(--logo)] min-[390px]:text-xl sm:text-2xl">
           {t.profile.name}
         </a>
 
         <ul className="hidden items-center gap-5 whitespace-nowrap text-[15px] font-medium lg:flex">
           {text.items.map((item) => (
             <li key={item.id}>
-              <a href={section(item.id)} className="py-2 font-semibold decoration-2 underline-offset-8 hover:underline">
+              <a href={section(item.id)} className="py-2 text-muted hover:text-ink">
                 {item.name}
               </a>
             </li>
@@ -32,7 +32,7 @@ export default function Navbar() {
             onClick={() => window.dispatchEvent(new Event("open-palette"))}
             aria-label={text.palette}
             title={`${text.palette} (Ctrl K)`}
-            className="hidden h-9 w-9 place-items-center rounded-xl border-2 border-ink hover:bg-ink hover:text-bg sm:grid"
+            className="hidden h-9 w-9 place-items-center rounded-lg border border-line text-muted hover:border-ink hover:text-ink sm:grid"
           >
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
               <circle cx="10" cy="10" r="6" />
@@ -41,8 +41,9 @@ export default function Navbar() {
           </button>
           <ThemeToggle />
           <LanguageSwitch />
+          <CvLink className="btn btn-solid ml-2 hidden !min-h-9 whitespace-nowrap !px-4 !py-1 text-sm xl:inline-flex" />
           <button
-            className="h-9 rounded-xl border-2 border-ink px-3 text-sm font-bold lg:hidden"
+            className="h-9 rounded-lg border border-ink px-3 text-sm font-semibold lg:hidden"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="menu-movil"
@@ -51,19 +52,11 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
-      {/* Un bus en miniatura marca cuánto llevas recorrido */}
-      <svg aria-hidden="true" viewBox="0 0 98 42" width="44" className="trip pointer-events-none absolute -bottom-[3px] z-10">
-        <path d="M0 6 Q0 0 7 0 H66 Q72 0 74 7 L77 19 H90 Q97 20 97 28 V34 H0 Z" fill="#cf1420" />
-        <path d="M0 6 Q0 0 7 0 H66 Q71 0 73 4 H0 Z" fill="#ffc81e" />
-        <path d="M6 8 h11 v10 h-11 Z M21 8 h11 v10 h-11 Z M36 8 h11 v10 h-11 Z M51 8 h11 v10 h-11 Z" fill="#fff" />
-        <circle cx="18" cy="34" r="8" fill="#1a1420" /><circle cx="80" cy="34" r="8" fill="#1a1420" />
-      </svg>
-
       {open && (
         <ul id="menu-movil" className="border-t border-line px-5 pb-5 pt-2 sm:px-8 lg:hidden">
           {text.items.map((item) => (
             <li key={item.id}>
-              <a href={section(item.id)} className="sign block py-2.5 text-3xl" onClick={() => setOpen(false)}>
+              <a href={section(item.id)} className="title block py-2.5 text-3xl" onClick={() => setOpen(false)}>
                 {item.name}
               </a>
             </li>

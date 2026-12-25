@@ -100,7 +100,7 @@ function Palette({ close }) {
       aria-label={text.name}
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-2xl border-2 border-line bg-bg shadow-2xl"
+        className="w-full max-w-lg overflow-hidden rounded-xl border border-line bg-bg shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <input
@@ -124,7 +124,7 @@ function Palette({ close }) {
               <button
                 onMouseEnter={() => setSel(i)}
                 onClick={() => go(r)}
-                className={`flex w-full items-center justify-between gap-4 rounded-xl px-4 py-2.5 text-left ${
+                className={`flex w-full items-center justify-between gap-4 rounded-lg px-4 py-2.5 text-left ${
                   i === sel ? "bg-ink text-bg" : ""
                 }`}
               >

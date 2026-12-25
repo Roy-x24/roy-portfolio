@@ -17,7 +17,7 @@ export default function Architecture() {
   const text = useLanguage().t.ui.architecture;
   return (
     <section className="mt-16">
-      <h2 className="sign text-4xl md:text-5xl">{text.title}</h2>
+      <h2 className="title text-4xl md:text-5xl">{text.title}</h2>
       <p className="mt-3 text-sm text-muted md:hidden">{text.swipe}</p>
       <div className="mt-6 overflow-x-auto rounded-2xl bg-surface p-3 md:p-8" tabIndex={0} role="group" aria-label={text.title}>
         <svg viewBox="0 0 730 425" className="mx-auto w-full min-w-[600px]" role="img" aria-label={text.alt}>
@@ -36,10 +36,10 @@ export default function Architecture() {
           <rect x="20" y="185" width="100" height="50" rx="8" {...box} />
           <Label x="70" y="207">{text.client}</Label>
           <Label x="70" y="224" fontWeight="400">React</Label>
-          <rect x="190" y="180" width="100" height="60" rx="8" fill="#1546b8" />
+          <rect x="190" y="180" width="100" height="60" rx="8" fill="#1c4587" />
           <Label x="240" y="207" fill="#fff">API</Label>
           <Label x="240" y="224" fill="#fff">Gateway</Label>
-          <rect x="660" y="15" width="50" height="385" rx="8" fill="#cf1420" />
+          <rect x="660" y="15" width="50" height="385" rx="8" fill="#b8141f" />
           <Label x="685" y="215" fill="#fff" transform="rotate(-90 685 215)">{text.events}</Label>
           <Label x="570" y="418" fontWeight="400">{text.database}</Label>
         </svg>

@@ -74,10 +74,10 @@ function Game({ close }) {
       ref={dialog}
       aria-label={text.title}
       onCancel={close}
-      className="m-auto w-[min(24rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-1rem)] rounded-3xl border-2 border-ink bg-surface p-4 text-ink backdrop:bg-black/60"
+      className="m-auto w-[min(24rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-1rem)] rounded-2xl border border-line bg-bg p-4 text-ink backdrop:bg-black/60"
     >
       <div className="flex items-center justify-between gap-4">
-        <h2 className="sign text-3xl">{text.title}</h2>
+        <h2 className="title text-3xl">{text.title}</h2>
         <button onClick={close} className="link">{text.close}</button>
       </div>
       <p className="mt-2 text-sm text-muted">{text.help}</p>

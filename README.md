@@ -56,7 +56,7 @@ Sus textos están en `app/data/labs.js`.
 
 El sitio es un diablo rojo, el bus panameño pintado a mano. El modo oscuro es el mismo bus de noche.
 
-- `app/globals.css`: colores de día y de noche, y las franjas de color de cada sección (`band-*`)
+- `app/globals.css`: colores de día y de noche, y las franjas de las secciones (`band-*`)
 - `app/components/art/`: ilustraciones en SVG (bus, gato, ciudad, puente y una por proyecto)
 - `app/components/Hero.jsx`: tecnologías que salen en las ventanas del bus
 - `app/lib/horn.js`: la corneta
