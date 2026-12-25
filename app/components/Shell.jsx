@@ -1,6 +1,7 @@
 import { LanguageProvider } from "../i18n/LanguageProvider";
 import Chat from "./Chat";
 import CommandPalette from "./CommandPalette";
+import CraneGame from "./CraneGame";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import SkipLink from "./SkipLink";
@@ -11,6 +12,7 @@ export default function Shell({ lang, paths, titles, children }) {
     <LanguageProvider initialLang={lang} paths={paths} titles={titles}>
       <SkipLink />
       <CommandPalette />
+      <CraneGame />
       <Navbar />
       <main id="contenido">{children}</main>
       <Footer />

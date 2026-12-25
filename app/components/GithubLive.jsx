@@ -4,13 +4,13 @@ import { useLanguage } from "../i18n/LanguageProvider";
 import Section from "./Section";
 
 const COLORS = {
-  TypeScript: "#1d4e89",
-  JavaScript: "#f2b632",
-  Python: "#1b6a50",
-  HTML: "#d9432f",
-  PHP: "#7a5c99",
-  CSS: "#2c8ea8",
-  Java: "#c46f1e",
+  TypeScript: "#1546b8",
+  JavaScript: "#ffc81e",
+  Python: "#0b7a44",
+  HTML: "#cf1420",
+  PHP: "#c2185f",
+  CSS: "#0c9aa3",
+  Java: "#ff8a1f",
 };
 const colorOf = (name) => COLORS[name] ?? "#7b8f98";
 
@@ -62,8 +62,8 @@ export default function GithubLive() {
     <Section id="github" title={text.title} subtitle={text.subtitle}>
       <div className="grid gap-12 md:grid-cols-[1fr_1.6fr]">
         <div>
-          <h3 className="font-bold">{text.used}</h3>
-          <div className="mt-4 flex h-8 gap-0.5" aria-hidden="true">
+          <h3 className="text-xl font-extrabold">{text.used}</h3>
+          <div className="mt-4 flex h-14 gap-1 overflow-hidden rounded-2xl" aria-hidden="true">
             {data.langs.map((l) => (
               <div key={l.name} style={{ width: `${l.pct}%`, background: colorOf(l.name) }} />
             ))}
@@ -71,7 +71,7 @@ export default function GithubLive() {
           <ul className="mt-4 space-y-1">
             {data.langs.slice(0, 6).map((l) => (
               <li key={l.name} className="flex items-center gap-3">
-                <span className="h-3 w-3" style={{ background: colorOf(l.name) }} />
+                <span className="h-4 w-4 rounded-full" style={{ background: colorOf(l.name) }} />
                 {l.name}
                 <span className="text-muted">{l.pct.toFixed(0)}%</span>
               </li>
@@ -79,8 +79,8 @@ export default function GithubLive() {
           </ul>
         </div>
         <div>
-          <h3 className="font-bold">{text.recent}</h3>
-          <ul className="mt-3 divide-y divide-line border-y border-line">
+          <h3 className="text-xl font-extrabold">{text.recent}</h3>
+          <ul className="mt-3 divide-y-2 divide-line border-y-2 border-line text-lg">
             {data.recent.map((r) => (
               <li key={r.id}>
                 <a href={r.html_url} target="_blank" rel="noreferrer" className="flex items-baseline justify-between gap-4 py-3 hover:text-accent">

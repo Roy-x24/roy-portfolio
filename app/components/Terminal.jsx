@@ -19,6 +19,7 @@ function buildCommands({ profile, skillGroups, projects, experience, education, 
       `github    ${profile.github}`,
     ],
     "sudo hire roy": text.hire,
+    play: ["🏗"],
   };
 }
 
@@ -46,6 +47,7 @@ export default function Terminal() {
       setLines([]);
       return;
     }
+    if (cmd === "play") window.dispatchEvent(new Event("open-crane"));
     const newLang = cmd.match(/^lang (es|en)$/)?.[1];
     let out;
     if (newLang) {
@@ -82,16 +84,16 @@ export default function Terminal() {
   };
 
   return (
-    <Section id="terminal" title={text.title} subtitle={text.subtitle}>
+    <Section id="terminal" title={text.title} subtitle={text.subtitle} band="ink">
       <div
-        className="cursor-text overflow-hidden rounded bg-[#10242e] text-[#dbe6ea]"
+        className="cursor-text overflow-hidden rounded-2xl border-2 border-line bg-surface"
         onClick={() => inputRef.current?.focus({ preventScroll: true })}
       >
         <div ref={bodyRef} tabIndex={0} role="log" aria-label={text.title} className="h-80 overflow-y-auto p-4 font-mono text-[13px] leading-6 sm:p-6 sm:text-sm">
           {lines.map((l, i) =>
             l.type === "in" ? (
               <div key={i}>
-                <span className="text-[#f2b632]">roy@panama:~$ </span>
+                <span className="text-[#ffcb3d]">roy@panama:~$ </span>
                 {l.text}
               </div>
             ) : (
@@ -101,7 +103,7 @@ export default function Terminal() {
             )
           )}
           <div className="flex">
-            <span className="text-[#f2b632]">roy@panama:~$&nbsp;</span>
+            <span className="text-[#ffcb3d]">roy@panama:~$&nbsp;</span>
             <input
               ref={inputRef}
               value={value}
@@ -117,8 +119,8 @@ export default function Terminal() {
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        {["help", "whoami", "projects", "skills", "sudo hire roy"].map((c) => (
-          <button key={c} onClick={() => run(c)} className="min-h-9 rounded border border-muted px-3 font-mono text-sm text-muted hover:text-ink">
+        {["help", "whoami", "projects", "skills", "play", "sudo hire roy"].map((c) => (
+          <button key={c} onClick={() => run(c)} className="min-h-9 rounded-xl border-2 border-muted px-3 font-mono text-sm text-muted hover:text-ink">
             {c}
           </button>
         ))}

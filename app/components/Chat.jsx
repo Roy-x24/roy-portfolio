@@ -59,7 +59,7 @@ export default function Chat() {
       role="dialog"
       aria-label={text.title}
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-      className="fixed inset-x-3 bottom-3 z-40 flex h-[min(32rem,75svh)] flex-col rounded border-2 border-ink bg-surface shadow-2xl sm:left-auto sm:right-4 sm:w-96 print:hidden"
+      className="fixed inset-x-3 bottom-3 z-40 flex h-[min(32rem,75svh)] flex-col overflow-hidden rounded-2xl border-2 border-ink bg-bg shadow-2xl sm:left-auto sm:right-4 sm:w-96 print:hidden"
     >
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <h2 className="font-bold">{text.title}</h2>
@@ -68,7 +68,7 @@ export default function Chat() {
       <div ref={bodyRef} aria-live="polite" tabIndex={0} className="flex-1 space-y-3 overflow-y-auto p-4">
         <p className="text-sm text-muted">{text.hello}</p>
         {messages.map((m, i) => (
-          <p key={i} className={`whitespace-pre-wrap break-words rounded px-3 py-2 ${m.role === "user" ? "ml-8 bg-ink text-bg" : "mr-4 bg-bg"}`}>
+          <p key={i} className={`whitespace-pre-wrap break-words rounded-xl px-3 py-2 ${m.role === "user" ? "ml-8 bg-ink text-bg" : "mr-4 bg-surface"}`}>
             {m.content}
           </p>
         ))}
