@@ -84,9 +84,9 @@ export default function Terminal() {
   };
 
   return (
-    <Section id="terminal" title={text.title} subtitle={text.subtitle} band="ink">
+    <Section id="terminal" title={text.title} subtitle={text.subtitle}>
       <div
-        className="cursor-text overflow-hidden rounded-2xl border-2 border-line bg-surface"
+        className="cursor-text overflow-hidden band-ink rounded-xl"
         onClick={() => inputRef.current?.focus({ preventScroll: true })}
       >
         <div ref={bodyRef} tabIndex={0} role="log" aria-label={text.title} className="h-80 overflow-y-auto p-4 font-mono text-[13px] leading-6 sm:p-6 sm:text-sm">
@@ -120,7 +120,7 @@ export default function Terminal() {
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
         {["help", "whoami", "projects", "skills", "play", "sudo hire roy"].map((c) => (
-          <button key={c} onClick={() => run(c)} className="min-h-9 rounded-xl border-2 border-muted px-3 font-mono text-sm text-muted hover:text-ink">
+          <button key={c} onClick={() => run(c)} className="chip font-mono">
             {c}
           </button>
         ))}

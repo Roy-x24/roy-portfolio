@@ -47,7 +47,7 @@ export default function Contact() {
   };
 
   return (
-    <Section id="contacto" title={text.title} subtitle={text.text} band="sky" className="sky relative overflow-x-clip !pb-0">
+    <Section id="contacto" title={text.title} subtitle={text.text} band="sky" full className="sky relative overflow-x-clip !pb-0">
       <PanamaClock />
       <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
         <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
@@ -83,7 +83,7 @@ export default function Contact() {
             <dt className="text-muted">Email</dt>
             <dd>
               <a className="link break-all" href={`mailto:${profile.email}`}>{profile.email}</a>
-              <button onClick={copyEmail} aria-live="polite" className="mt-2 block min-h-9 rounded-xl border-2 border-muted px-3 text-sm text-muted hover:text-ink">
+              <button onClick={copyEmail} aria-live="polite" className="chip mt-2 block !border-[var(--line)]">
                 {copied ? text.copied : text.copy}
               </button>
             </dd>
@@ -106,7 +106,7 @@ export default function Contact() {
         <Bridge />
         <button
           onClick={() => window.dispatchEvent(new Event("open-crane"))}
-          className="absolute bottom-0 left-1/2 min-h-11 sm:bottom-4 -translate-x-1/2 whitespace-nowrap rounded-xl bg-[#ffc81e] px-5 font-bold text-[#1a1420] hover:bg-white"
+          className="absolute bottom-0 left-1/2 min-h-11 sm:bottom-4 -translate-x-1/2 whitespace-nowrap px-4 font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white"
         >
           {getLabs(lang).crane.open}
         </button>

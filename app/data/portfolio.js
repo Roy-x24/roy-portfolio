@@ -380,8 +380,6 @@ const raw = {
     experience: {
       title: { es: "Experiencia", en: "Experience" },
       education: { es: "Formación y certificaciones", en: "Education and certifications" },
-      next: { es: "Próxima parada", en: "Next stop" },
-      nextStop: { es: "Tu equipo", en: "Your team" },
     },
     github: {
       title: { es: "GitHub en vivo", en: "GitHub live" },
