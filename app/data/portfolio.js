@@ -55,6 +55,7 @@ const raw = {
   projects: [
     {
       slug: "gymcoach-ai",
+      lab: true,
       color: "green",
       image: "/projects/gymcoach-rutina.webp",
       title: "GymCoach AI",
@@ -74,6 +75,7 @@ const raw = {
     },
     {
       slug: "plataforma-reservas-turisticas",
+      lab: true,
       color: "blue",
       image: "/projects/rumbo-inicio.webp",
       title: { es: "Plataforma de Reservas Turísticas", en: "Tourism Booking Platform" },
@@ -123,7 +125,7 @@ const raw = {
     },
     {
       slug: "PokePelea",
-      color: "yellow",
+      color: "pink",
       title: "Pokémon Battle Rooms",
       tagline: { es: "Batallas 1 vs 1 por salas con código", en: "1v1 battles in rooms you join by code" },
       description: {
@@ -136,7 +138,7 @@ const raw = {
     },
     {
       slug: "checkers",
-      color: "green",
+      color: "teal",
       demo: true,
       title: { es: "Damas AI", en: "Checkers AI" },
       tagline: { es: "Damas inglesas contra una IA con búsqueda A*", en: "English draughts against an A* search AI" },
@@ -267,7 +269,9 @@ const raw = {
         en: "I build software end to end from Panama: APIs, microservices, AI agents and interfaces that solve real problems.",
       },
       projects: { es: "Ver proyectos", en: "See projects" },
-      ship: { es: "Mi stack va a bordo. Toca un contenedor para ver los proyectos que lo usan.", en: "My stack is on board. Tap a container to see the projects that use it." },
+      route: { es: "Panamá – APIs – Microservicios – Agentes de IA – Interfaces", en: "Panama – APIs – Microservices – AI agents – Interfaces" },
+      windows: { es: "Toca una ventana y verás los proyectos hechos con esa tecnología.", en: "Tap a window to see the projects built with that technology." },
+      honk: { es: "Tocar la corneta", en: "Sound the horn" },
       filterBy: { es: "Ver proyectos con", en: "See projects using" },
     },
     about: {
@@ -307,6 +311,7 @@ const raw = {
       screenshot: { es: "Captura de", en: "Screenshot of" },
       details: { es: "Ver la ficha", en: "Read the case" },
       play: { es: "Jugar la demo", en: "Play the demo" },
+      try: { es: "Probar la demo", en: "Try the demo" },
       code: { es: "Ver código", en: "View code" },
       demo: { es: "Pedir una demo", en: "Request a demo" },
       demoSubject: { es: "Demo del proyecto", en: "Project demo" },
@@ -375,6 +380,8 @@ const raw = {
     experience: {
       title: { es: "Experiencia", en: "Experience" },
       education: { es: "Formación y certificaciones", en: "Education and certifications" },
+      next: { es: "Próxima parada", en: "Next stop" },
+      nextStop: { es: "Tu equipo", en: "Your team" },
     },
     github: {
       title: { es: "GitHub en vivo", en: "GitHub live" },
@@ -401,6 +408,7 @@ const raw = {
           "  education    formación y certificaciones",
           "  contact      cómo contactarme",
           "  lang es|en   cambiar el idioma de la página",
+          "  play         cargar el barco (juego)",
           "  sudo hire roy",
           "  clear        limpiar la terminal",
         ],
@@ -413,6 +421,7 @@ const raw = {
           "  education    education and certifications",
           "  contact      how to reach me",
           "  lang es|en   change the page language",
+          "  play         load the ship (game)",
           "  sudo hire roy",
           "  clear        clear the terminal",
         ],

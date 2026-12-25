@@ -1,16 +1,35 @@
 import { ImageResponse } from "next/og";
+import Bus from "../components/art/Bus";
 import { getContent } from "./portfolio";
 
-const boxes = [
-  ["React", "#1b6a50", "#fff"],
-  ["Python", "#f2b632", "#10242e"],
-  ["Docker", "#b5392a", "#fff"],
-  ["MCP", "#1d4e89", "#fff"],
-];
+// ImageResponse no lee woff2; Google entrega TTF si no reconoce el navegador
+async function signFont() {
+  try {
+    const css = await (await fetch("https://fonts.googleapis.com/css?family=Shrikhand")).text();
+    const res = await fetch(css.match(/url\((.+?\.ttf)\)/)[1]);
+    if (!res.ok) return undefined;
+    return [{ name: "Shrikhand", data: await res.arrayBuffer(), weight: 400, style: "normal" }];
+  } catch {
+    return undefined; // sin conexión: sale con la letra por defecto
+  }
+}
+
+// El mismo bus de la portada, sin rótulos ni luces de noche
+async function busImage() {
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const svg = renderToStaticMarkup(<Bus kind="long" name="" route="" />)
+    .replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
+    .replace(/class="(lights|puff)"/g, 'opacity="0"');
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+}
+
+const windows = ["React", "Python", "Docker", "FastAPI", "n8n", "Next.js", "MCP"];
+const shadow = Array.from({ length: 6 }, (_, i) => `${i + 1}px ${i + 1}px 0 #1a1420`).join(", ");
 
 // Tarjeta que se ve al compartir el enlace (LinkedIn, WhatsApp...)
 export async function renderOgImage(lang, size) {
-  const { profile, ui } = getContent(lang);
+  const { profile } = getContent(lang);
+  const [fonts, bus] = await Promise.all([signFont(), busImage()]);
 
   return new ImageResponse(
     (
@@ -19,33 +38,22 @@ export async function renderOgImage(lang, size) {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          color: "#10242e",
-          background: "#edf2f3",
+          position: "relative",
+          color: "#1a1420",
+          background: "linear-gradient(#35c4c7 25%, #ffe9a3 88%)",
+          fontFamily: "Shrikhand",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", padding: "64px 80px 0" }}>
-          <div style={{ fontSize: 120, fontWeight: 700, letterSpacing: -5, lineHeight: 1 }}>{profile.name}</div>
-          <div style={{ fontSize: 44, color: "#1d4e89", marginTop: 16 }}>{profile.title}</div>
-          <div style={{ fontSize: 28, color: "#49616c", marginTop: 20, lineHeight: 1.4 }}>{ui.hero.intro}</div>
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 74, background: "#35303d", borderTop: "8px solid #f4efe2" }} />
+        <div style={{ position: "absolute", top: 34, left: 60, fontSize: 62 }}>{profile.title}</div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={bus} alt="" width={1120} height={473} style={{ position: "absolute", left: 44, top: 134 }} />
+        <div style={{ position: "absolute", left: 108, top: 308, width: 712, display: "flex", fontSize: 17, color: "#ffe45c" }}>
+          {windows.map((x) => <div key={x} style={{ display: "flex", flex: 1, justifyContent: "center" }}>{x}</div>)}
         </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", padding: "0 80px", gap: 6 }}>
-            {boxes.map(([name, background, color]) => (
-              <div
-                key={name}
-                style={{ display: "flex", flex: 1, height: 100, alignItems: "center", justifyContent: "center", fontSize: 40, background, color }}
-              >
-                {name}
-              </div>
-            ))}
-          </div>
-          <div style={{ display: "flex", height: 40, margin: "0 40px", background: "#10242e" }} />
-          <div style={{ display: "flex", height: 44, background: "#2c6e8f" }} />
-        </div>
+        <div style={{ position: "absolute", left: 110, top: 330, fontSize: 126, color: "#ffe27a", textShadow: shadow }}>{profile.name}</div>
       </div>
     ),
-    size
+    { ...size, fonts }
   );
 }

@@ -9,7 +9,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={t.ui.nav.theme}
       title={t.ui.nav.theme}
-      className="grid h-9 w-9 shrink-0 place-items-center rounded border border-muted text-muted hover:text-ink"
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border-2 border-ink hover:bg-ink hover:text-bg"
     >
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />

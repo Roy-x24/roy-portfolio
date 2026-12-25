@@ -29,6 +29,7 @@ const raw = {
       { src: "/projects/gymcoach-chat.webp", alt: { es: "Chat con el entrenador virtual y el entreno del día", en: "Chat with the virtual coach and today's workout" } },
       { src: "/projects/gymcoach-progreso.webp", alt: { es: "Progreso con racha, calendario y logros", en: "Progress with streak, calendar and achievements" } },
     ],
+    lab: "attack",
   },
   "plataforma-reservas-turisticas": {
     problem: {
@@ -58,6 +59,7 @@ const raw = {
       { src: "/projects/rumbo-admin.webp", alt: { es: "Panel de administración con reservas por confirmar", en: "Admin panel with bookings awaiting confirmation" } },
     ],
     architecture: true,
+    lab: "bookings",
   },
   "sistema-ddc-inmobiliario": {
     problem: {

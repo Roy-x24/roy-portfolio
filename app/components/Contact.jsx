@@ -1,6 +1,9 @@
 "use client";
 import { useState } from "react";
 import { useLanguage } from "../i18n/LanguageProvider";
+import { getLabs } from "../data/labs";
+import Bridge from "./art/Bridge";
+import PanamaClock from "./PanamaClock";
 import Section from "./Section";
 
 const CALL = 2; // posición de "Agendar una llamada" en los motivos
@@ -44,7 +47,8 @@ export default function Contact() {
   };
 
   return (
-    <Section id="contacto" title={text.title} subtitle={text.text} className="bg-surface">
+    <Section id="contacto" title={text.title} subtitle={text.text} band="sky" className="sky relative overflow-x-clip !pb-0">
+      <PanamaClock />
       <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
         <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
           <label className="font-semibold">
@@ -79,7 +83,7 @@ export default function Contact() {
             <dt className="text-muted">Email</dt>
             <dd>
               <a className="link break-all" href={`mailto:${profile.email}`}>{profile.email}</a>
-              <button onClick={copyEmail} aria-live="polite" className="mt-2 block min-h-9 rounded border border-muted px-3 text-sm text-muted hover:text-ink">
+              <button onClick={copyEmail} aria-live="polite" className="mt-2 block min-h-9 rounded-xl border-2 border-muted px-3 text-sm text-muted hover:text-ink">
                 {copied ? text.copied : text.copy}
               </button>
             </dd>
@@ -97,6 +101,15 @@ export default function Contact() {
             <dd><a className="link" href={profile.github} target="_blank" rel="noreferrer">Roy-x24</a></dd>
           </div>
         </dl>
+      </div>
+      <div className="relative -mx-5 mt-4 sm:-mx-8 lg:mx-[calc(50%-50vw)] lg:mt-0">
+        <Bridge />
+        <button
+          onClick={() => window.dispatchEvent(new Event("open-crane"))}
+          className="absolute bottom-0 left-1/2 min-h-11 sm:bottom-4 -translate-x-1/2 whitespace-nowrap rounded-xl bg-[#ffc81e] px-5 font-bold text-[#1a1420] hover:bg-white"
+        >
+          {getLabs(lang).crane.open}
+        </button>
       </div>
     </Section>
   );

@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import { useLanguage } from "../i18n/LanguageProvider";
+import { getLabs } from "../data/labs";
 import { cvPaths, projectPaths } from "../data/routes";
 import { toggleTheme } from "../lib/theme";
 
@@ -13,6 +14,7 @@ function buildItems({ profile, projects, ui }, { lang, setLang, section }) {
     ...projects.map((p) => ({ label: p.title, hint: ui.projects.title, href: projectPaths(p.slug)[lang] })),
     { label: text.switchLang, hint: text.action, run: () => setLang(lang === "es" ? "en" : "es") },
     { label: text.theme, hint: text.action, run: toggleTheme },
+    { label: getLabs(lang).crane.title, hint: text.action, run: () => window.dispatchEvent(new Event("open-crane")) },
     { label: ui.nav.cv, hint: text.action, href: profile.cv, download: true },
     { label: text.viewCv, hint: text.action, href: cvPaths[lang], external: true },
     { label: `${text.open} GitHub`, hint: text.external, href: profile.github, external: true },
@@ -98,7 +100,7 @@ function Palette({ close }) {
       aria-label={text.name}
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded border border-line bg-surface shadow-2xl"
+        className="w-full max-w-lg overflow-hidden rounded-2xl border-2 border-line bg-bg shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <input
@@ -122,7 +124,7 @@ function Palette({ close }) {
               <button
                 onMouseEnter={() => setSel(i)}
                 onClick={() => go(r)}
-                className={`flex w-full items-center justify-between gap-4 rounded px-4 py-2.5 text-left ${
+                className={`flex w-full items-center justify-between gap-4 rounded-xl px-4 py-2.5 text-left ${
                   i === sel ? "bg-ink text-bg" : ""
                 }`}
               >
