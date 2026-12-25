@@ -12,8 +12,8 @@ document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: da
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#35c4c7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b2430" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#101417" },
   ],
 };
 

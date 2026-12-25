@@ -1,79 +1,71 @@
 @import "tailwindcss";
 
-/* Colores de un diablo rojo: pintura brillante de día, luces encendidas de noche */
+/* Blanco, tinta y un solo acento: el rojo del bus. El color fuerte queda para las ilustraciones */
 :root {
   --bg: #ffffff;
-  --surface: #eef6f6;
-  --ink: #1a1420;
-  --muted: #554c5e;
-  --line: #d3dcdd;
-  --accent: #1546b8;
+  --surface: #f3f5f5;
+  --soft: #f3f5f5;
+  --ink: #15181c;
+  --muted: #586069;
+  --line: #dce1e3;
+  --accent: #b8141f;
   --on-accent: #ffffff;
-  --paint-btn: #cf1420;
+  --brand: #b8141f;
+  --logo: #b8141f;
 
-  --sky-top: #35c4c7;
-  --sky-low: #ffe9a3;
-  --sun: #fff6d6;
-  --far: #8fd9cf;
-  --near: #4fb3ae;
-  --hill: #2f9a6b;
-  --leaf: #14694a;
-  --road: #35303d;
-  --kerb: #f4efe2;
-  --sea: #0f7f93;
-  --sea-deep: #0a5d70;
+  --sky-top: #a5d9de;
+  --sky-low: #fcf0d2;
+  --sun: #fffaf0;
+  --far: #bcdcd8;
+  --near: #8fc2c0;
+  --hill: #6aa58b;
+  --leaf: #2f6e59;
+  --road: #3a3d43;
+  --kerb: #eceae3;
+  --sea: #1d6474;
   --steel: #59646b;
-  --line-a: #cf1420;
-  --line-b: #1546b8;
   --night: 0;
 
   /* El juego de la grúa pinta su barco con estos dos */
-  --hull: #1a1420;
-  --keel: #cf1420;
+  --hull: #15181c;
+  --keel: #b8141f;
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #10191d;
-  --surface: #1b292e;
-  --ink: #f3f1ea;
-  --muted: #a9b9bb;
-  --line: #32454b;
-  --accent: #ffcb3d;
-  --on-accent: #1a1420;
-  --paint-btn: #cf1420;
+  --bg: #101417;
+  --surface: #191f23;
+  --soft: #191f23;
+  --ink: #eef1f2;
+  --muted: #a2adb4;
+  --line: #2b343a;
+  --accent: #ff8078;
+  --on-accent: #15181c;
+  --brand: #c01c27;
+  --logo: #f4555b;
 
-  --sky-top: #0b2430;
-  --sky-low: #c9555a;
-  --sun: #ffb27a;
-  --far: #5a4a5c;
-  --near: #1d3a45;
-  --hill: #14323a;
-  --leaf: #0a1e24;
-  --road: #171419;
-  --kerb: #4b4650;
-  --sea: #0d4553;
-  --sea-deep: #08303b;
-  --steel: #8496a0;
-  --line-a: #f4444a;
-  --line-b: #6fa8ff;
+  --sky-top: #0d1f2a;
+  --sky-low: #a85a55;
+  --sun: #f3b184;
+  --far: #4a4654;
+  --near: #22363f;
+  --hill: #172c33;
+  --leaf: #0c1a20;
+  --road: #16181b;
+  --kerb: #41454b;
+  --sea: #103a47;
+  --steel: #7f919b;
   --night: 1;
 
   --hull: #2c3f47;
   color-scheme: dark;
 }
 
-/* Franjas de color: cambian los tokens y todo lo de adentro se adapta */
-.band-sky { --bg: var(--sky-top); --field: #ffffff; --muted: #12393d; --line: rgb(26 20 32 / 0.3); --accent: #1a1420; }
-.band-yellow { --bg: #ffc81e; --surface: #ffdc6b; --muted: #4c3a0c; --line: rgb(26 20 32 / 0.3); --accent: #9c0c1a; }
-.band-red { --bg: #cf1420; --ink: #ffffff; --muted: #ffe0db; --line: rgb(255 255 255 / 0.4); --accent: #ffdc6b; }
-.band-pink { --bg: #ff9fbe; --surface: #ffc2d5; --muted: #55203a; --line: rgb(26 20 32 / 0.3); --accent: #1a1420; }
-.band-ink { --bg: #1a1420; --surface: #2b2333; --ink: #ffffff; --muted: #c5bccf; --line: #4a4055; --accent: #ffcb3d; }
-[data-theme="dark"] .band-sky { --field: #10191d; --muted: #b5cdd0; --line: rgb(255 255 255 / 0.2); --accent: #ffcb3d; }
-[data-theme="dark"] .band-yellow { --bg: #3a2c08; --surface: #524011; --ink: #ffe9ad; --muted: #dcc27a; --line: rgb(255 220 107 / 0.3); --accent: #ffcb3d; }
-[data-theme="dark"] .band-red { --bg: #5f0b14; }
-[data-theme="dark"] .band-pink { --bg: #471a2e; --surface: #5e2740; --ink: #ffe3ec; --muted: #e6b0c4; --line: rgb(255 255 255 / 0.25); --accent: #ffcb3d; }
-[data-theme="dark"] .band-ink { --bg: #0a0f12; --surface: #182226; --line: #32454b; }
-.band-sky, .band-yellow, .band-red, .band-pink, .band-ink { background: var(--bg); color: var(--ink); }
+/* Franjas: cambian los tokens y lo de adentro se adapta */
+.band-sky { --field: #ffffff; --muted: #2f4a50; --line: rgb(21 24 28 / 0.25); --accent: #15181c; color: var(--ink); }
+.band-ink { --bg: #15181c; --surface: #1f2429; --ink: #f4f6f7; --muted: #a9b3ba; --line: #353c43; --accent: #ffd257; background: var(--bg); color: var(--ink); }
+.band-soft { background: var(--soft); --bg: var(--soft); }
+[data-theme="dark"] .band-sky { --field: #101417; --muted: #c3d0d4; --line: rgb(255 255 255 / 0.22); --accent: #eef1f2; }
+[data-theme="dark"] .band-ink { --bg: #0a0d0f; --surface: #161b1f; --line: #2b343a; }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -106,20 +98,21 @@
     outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
-  ::selection { background: #ffc81e; color: #1a1420; }
+  ::selection { background: #ffd257; color: #15181c; }
 }
 
-/* Letra de rotulista: títulos */
-.sign {
+/* Títulos */
+.title {
+  font-weight: 750;
+  font-stretch: 94%;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+/* Letra de rotulista: solo para el nombre, como en el costado del bus */
+.script {
   font-family: var(--font-shrikhand), Georgia, serif;
   font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.005em;
-}
-/* Rótulo con relieve, para pintar sobre un panel de color */
-.sign-3d {
-  color: #fff;
-  text-shadow: 1px 1px 0 #1a1420, 2px 2px 0 #1a1420, 3px 3px 0 #1a1420, 4px 4px 0 #1a1420, 5px 5px 0 #1a1420;
 }
 /* Letra condensada: ventanas del bus, letreros de ruta y contenedores */
 .stencil {
@@ -134,64 +127,47 @@
     align-items: center;
     justify-content: center;
     min-height: 2.875rem;
-    padding: 0.5rem 1.4rem;
-    border-radius: 12px;
-    border: 2px solid var(--ink);
-    font-weight: 700;
-    transition: background-color 0.15s, color 0.15s;
+    padding: 0.5rem 1.3rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--ink);
+    font-weight: 650;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
   }
   .btn:hover { background: var(--ink); color: var(--bg); }
-  /* Filete interior, como el que remata los paneles del bus */
-  .btn-solid {
-    background: var(--paint-btn);
-    border-color: var(--paint-btn);
-    color: #fff;
-    box-shadow: inset 0 0 0 2px var(--paint-btn), inset 0 0 0 3.5px #ffc81e;
+  .btn-solid { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn-solid:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .link { font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+  .link:hover { color: var(--accent); }
+  .chip {
+    min-height: 2.25rem;
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.875rem;
   }
-  .btn-solid:hover { background: #1a1420; border-color: #1a1420; color: #fff; box-shadow: inset 0 0 0 2px #1a1420, inset 0 0 0 3.5px #ffc81e; }
-  .link { color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-  .link:hover { text-decoration-thickness: 4px; }
+  .chip:hover { border-color: var(--ink); color: var(--ink); }
   .field {
     width: 100%;
     min-height: 2.875rem;
     padding: 0.6rem 0.9rem;
-    border: 2px solid var(--muted);
-    border-radius: 12px;
+    border: 1px solid var(--muted);
+    border-radius: 8px;
     background: var(--field, var(--bg));
     color: var(--ink);
   }
 
-  /* Panel pintado con filete */
-  .box {
-    position: relative;
-    color: var(--on-paint, #fff);
-    background-color: var(--paint);
-    border-radius: 18px;
-  }
-  .box::after {
-    content: "";
-    position: absolute;
-    inset: 7px;
-    border: 1.5px solid var(--trim, #ffc81e);
-    border-radius: 12px;
-    pointer-events: none;
-  }
-  .paint-blue { --paint: #1546b8; }
-  .paint-red { --paint: #cf1420; }
-  .paint-green { --paint: #0b7a44; }
-  .paint-teal { --paint: #0b7480; }
-  .paint-pink { --paint: #c2185f; }
-  .paint-yellow { --paint: #ffc81e; --on-paint: #1a1420; --trim: #cf1420; }
-  .paint-yellow .sign-3d { color: #cf1420; text-shadow: 1px 1px 0 #fff, 2px 2px 0 #fff, 3px 3px 0 #fff; }
+  /* Panel de color */
+  .box { color: var(--on-paint, #fff); background-color: var(--paint); border-radius: 12px; }
+  .paint-blue { --paint: #1c4587; }
+  .paint-red { --paint: #a5151f; }
+  .paint-green { --paint: #17603f; }
+  .paint-teal { --paint: #11555f; }
+  .paint-pink { --paint: #6b2a52; }
+  .paint-yellow { --paint: #efc040; --on-paint: #15181c; }
 
-  /* Ventana de bus: caucho negro y marco cromado alrededor de una captura */
-  .bus-window {
-    overflow: hidden;
-    border-radius: 26px;
-    border: 9px solid #1a1420;
-    box-shadow: 0 0 0 3px #e8eff1, 0 0 0 5px #7d9099;
-    background: #1a1420;
-  }
+  /* Capturas de pantalla */
+  .shot { overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12), 0 24px 48px -16px rgb(0 0 0 / 0.45); }
 }
 
 /* Cielo de la portada y del puente */
@@ -215,15 +191,13 @@
     .hero { view-timeline: --hero block; }
     .bus-leave { animation: leave linear both; animation-timeline: --hero; animation-range: exit 15% exit 95%; }
     @keyframes leave { to { transform: translateX(105vw); } }
-    .trip { animation: trip linear both; animation-timeline: scroll(root); }
-    @keyframes trip { from { left: 0; } to { left: calc(100% - 44px); } }
   }
 
   .honk .wheel { animation: none; }
   .honk .bus-body { animation: jolt 0.16s linear 6; }
   .honk .cat-head { animation: nod 0.32s ease-in-out 3; }
   .honk .puff { animation: puff 1.3s ease-out backwards; }
-  @keyframes jolt { 50% { transform: translateY(-5px); } }
+  @keyframes jolt { 50% { transform: translateY(-3px); } }
   @keyframes nod { 50% { transform: rotate(-9deg) translateY(-4px); } }
   @keyframes puff {
     from { transform: translate(0, 0) scale(0.3); opacity: 0.9; }
@@ -237,12 +211,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-}
-.trip { display: none; }
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .trip { display: block; }
-  }
 }
 
 /* Hoja del CV al imprimir */
